@@ -8,6 +8,7 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2326243c'/%3E%3Cpath d='M12 10V7a4 4 0 018 0v3m-10 0h12l-1 15H11z' fill='none' stroke='%23ffc278' stroke-width='2'/%3E%3Cpath d='M16 12l3 8-3 2-3-2z' fill='%23ffc278'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="styles.css">
   <script defer src="scene.js"></script>
+  <script defer src="pet.js"></script>
   <script defer src="game.js"></script>
 </head>
 <body>
@@ -21,6 +22,18 @@
     </header>
 
     <section class="game-frame" aria-label="The Last Shadow game">
+      <section class="room-companion" id="phone" data-mood="surprised" aria-label="Nizhal’s companion activities">
+        <div class="portrait"><div id="pet-art" role="img" aria-label="Nizhal looks surprised"></div></div>
+        <div class="companion-speech" aria-live="polite" aria-atomic="true">
+          <b>Nizhal <span id="mood">Surprised</span></b>
+          <p id="response">I can see you from this side of the wall!</p>
+        </div>
+        <div class="companion-choices">
+          <button type="button" data-action="play">✧ Play</button>
+          <button type="button" data-action="comfort">♡ Comfort</button>
+          <button type="button" data-action="break">☾ <strong>Take a break</strong></button>
+        </div>
+      </section>
       <div class="frame-bar">
         <div class="active-state"><span class="active-dot" aria-hidden="true"></span><span>Playing as <strong id="active-character">Girl</strong></span><small id="duet-count"></small></div>
         <div class="tale-tools"><label for="tale">Lantern tale</label><select id="tale"><option value="0">The Moth</option><option value="1">The Fox</option><option value="2">The Heron</option></select><button id="replay" type="button"><span aria-hidden="true">↺</span> Replay</button></div>
@@ -30,6 +43,8 @@
         <canvas id="room" width="1120" height="504" tabindex="0" aria-label="A room during a power cut. The girl, her lantern and a chair are left of the gap. A switch and exit are across the gap. Nizhal walks on the wall." aria-describedby="controls status">
           This game needs a browser with Canvas support.
         </canvas>
+        <div class="room-breath" aria-hidden="true"></div>
+        <button type="button" id="target" hidden></button>
         <div id="win" class="win-card" role="status" hidden>
           <span class="win-spark" aria-hidden="true">✦</span>
           <h2>You made it through.</h2>

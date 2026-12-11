@@ -6,13 +6,14 @@
   const response = document.querySelector("#response");
   const target = document.querySelector("#target");
   const buttons = [...document.querySelectorAll("[data-action]")];
+  const inRoom = !!document.querySelector("#room");
   const saveKey = "nizhal.phone-pet.last-moment.v1";
   const memories = {
     play: "Nizhal kept one of your paper stars. She holds it up to the glass.",
     comfort: "Nizhal remembers your hand by her lantern. She gives you a little wave.",
     break: "Nizhal sits beside the clock again. There’s room for another quiet moment."
   };
-  const stars = [[27, 37], [68, 22], [32, 74]];
+  const stars = inRoom ? [[24, 42], [49, 24], [84, 51]] : [[27, 37], [68, 22], [32, 74]];
   let activity = null;
   let caught = 0;
   let breathTimer;
@@ -49,10 +50,10 @@
   function placeTarget(symbol, label, x, y) {
     target.textContent = symbol;
     target.setAttribute("aria-label", label);
-    target.style.setProperty("--x", x + "%");
+    target.style.setProperty("--x", x === null ? "var(--lantern-x)" : x + "%");
     target.style.setProperty("--y", y + "%");
     target.hidden = false;
-    target.focus({preventScroll:true});
+    target.focus({preventScroll:!inRoom});
   }
 
   function breathe(phase) {
@@ -74,11 +75,11 @@
     select(action);
     if (action === "play") {
       caught = 0;
-      show("surprised", "Three paper stars escaped her hat! Tap the first star to catch it.");
+      show("surprised", inRoom ? "My paper stars blew across the room! Catch the one by the window." : "Three paper stars escaped her hat! Tap the first star to catch it.");
       placeTarget("✦", "Catch paper star 1 of 3", ...stars[caught]);
     } else if (action === "comfort") {
-      show("sad", "Her lantern has gone dark. Tap the little light to help her relight it.");
-      placeTarget("☀", "Relight Nizhal’s lantern", 74, 68);
+      show("sad", inRoom ? "It’s dark on my side. Tap the spark on your lantern and send me a little light." : "Her lantern has gone dark. Tap the little light to help her relight it.");
+      placeTarget("☀", "Relight Nizhal’s lantern", inRoom ? null : 74, inRoom ? 75 : 68);
     } else {
       breathe(0);
     }
@@ -86,16 +87,17 @@
 
   target.addEventListener("click", () => {
     if (activity === "comfort") {
-      finish("The wick catches. Nizhal cups the light in both hands and smiles at you.");
+      finish(inRoom ? "There it is! I can see your light all the way over here." : "The wick catches. Nizhal cups the light in both hands and smiles at you.");
     } else if (activity === "play") {
       caught++;
       if (caught === stars.length) {
         finish("All three stars! She folds one into her paper hat and bows so low it falls off.");
         return;
       }
-      show(caught === 1 ? "angry" : "surprised", caught === 1
-        ? "One caught. The second is snagged on her coat! Tap it to untangle it."
-        : "Two caught. The last one is hiding by her boots. Tap it before she looks down.");
+      const clues = inRoom
+        ? ["That second star is stuck on the wall! Can you loosen it?", "One more! I saw it drift toward the door."]
+        : ["One caught. The second is snagged on her coat! Tap it to untangle it.", "Two caught. The last one is hiding by her boots."];
+      show(caught === 1 ? "angry" : "surprised", clues[caught - 1]);
       placeTarget("✦", "Catch paper star " + (caught + 1) + " of 3", ...stars[caught]);
     }
   });
@@ -107,9 +109,30 @@
       show("surprised", "Nizhal peeks around the edge of the clock. What shall we do?");
     }
   });
-  select(null);
-  try {
-    const last = localStorage.getItem(saveKey);
-    if (Object.hasOwn(memories, last)) show("happy", memories[last]);
-  } catch { /* The greeting also works offline without storage. */ }
+  function greet() {
+    select(null);
+    if (inRoom) show("surprised", "I can see you from this side of the wall!");
+    try {
+      const last = localStorage.getItem(saveKey);
+      if (Object.hasOwn(memories, last)) show("happy", memories[last]);
+    } catch { /* The greeting also works offline without storage. */ }
+  }
+  if (inRoom) {
+    window.roomCompanion = {
+      reset() {
+        for (const button of buttons) button.disabled = false;
+        greet();
+      },
+      react(mood, message) {
+        if (!activity) show(mood, message);
+      },
+      celebrate() {
+        select(null);
+        for (const button of buttons) button.disabled = true;
+        show("happy", "We made it! Did you see our two shadows meet at the door?");
+      }
+    };
+  } else {
+    greet();
+  }
 })();

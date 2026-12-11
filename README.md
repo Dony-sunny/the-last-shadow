@@ -10,6 +10,8 @@ Nizhal is a phone pet who first appeared during a power cut, when a girl lit a l
 
 Both experiences use plain HTML, CSS, and JavaScript. See the [game README](the-last-shadow/README.md) for controls and puzzle details.
 
+Inside the lantern room, Nizhal’s portrait shows how she feels about the crossing. You can catch paper stars on the wall, share the lantern’s light, or take a breathing break while playing the puzzle.
+
 ## Internship submission
 
 The [final submission PDF](Nizhal%20-%20Virtual%20Pet%20Creative%20AI%20Challenge.pdf) contains Nizhal’s phone-pet story, four black-and-white expressions, the shared-pet architecture proposal, and the design prompts. The playable demo stores its pet memory in the local browser.

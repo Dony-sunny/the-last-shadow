@@ -3,6 +3,8 @@
 
   const canvas = document.querySelector("#room");
   const context = canvas.getContext("2d");
+  const stage = canvas.closest(".stage");
+  const companion = window.roomCompanion;
   const replay = document.querySelector("#replay");
   const status = document.querySelector("#status");
   const activeCharacter = document.querySelector("#active-character");
@@ -80,11 +82,13 @@
   }
 
   function reset() {
+    companion.reset();
     endDrag();
     stopPointerWalk();
     heldKeys.clear();
     const lanternX = geometry.lanternStart;
     const shadowEnd = shadowEndAt(lanternX);
+    stage.style.setProperty("--lantern-x", `${100 * lanternX / geometry.width}%`);
     state = {
       tale: currentTale,
       taleIndex,
@@ -126,15 +130,19 @@
 
     // The renderer and the crossing rule both read this one projected endpoint.
     state.lanternX = nextX;
+    stage.style.setProperty("--lantern-x", `${100 * nextX / geometry.width}%`);
     state.shadowEnd = shadowEndAt(nextX);
+    const wasConnected = state.shadowConnected;
     state.shadowConnected = state.shadowEnd >= geometry.farEdge;
 
     if (state.nizhal.x > geometry.nearEdge && state.nizhal.x < geometry.farEdge) {
       state.nizhal.x = geometry.nearEdge;
       state.nizhal.moving = false;
+      companion.react("sad", "My path slipped away. I’m back by the chair.");
       showHint("Nizhal slipped back to the near ledge.", 2.8);
-    } else if (state.shadowConnected && state.hint?.message === "Try moving the lantern.") {
-      state.hint = null;
+    } else if (state.shadowConnected && !wasConnected) {
+      companion.react("happy", "Look! The chair’s shadow reaches the other side.");
+      if (state.hint?.message === "Try moving the lantern.") state.hint = null;
     }
   }
 
@@ -197,6 +205,7 @@
       character.x = geometry.doorX;
       character.moving = false;
       state.won = true;
+      companion.celebrate();
       best[taleIndex] = Math.min(best[taleIndex] ?? Infinity, state.swaps);
       try { localStorage.setItem(saveKey, JSON.stringify(best)); } catch { /* Keep the session record. */ }
       document.querySelector("#ending").textContent = state.tale.ending;
@@ -245,6 +254,7 @@
       state.plankProgress = fraction * fraction * (3 - 2 * fraction);
       if (fraction === 1) {
         state.plank = "lowered";
+        companion.react("happy", "The plank is down! Your turn to cross.");
         state.celebration = 1;
       }
     }
@@ -354,7 +364,7 @@
   function canUseKeys(event, key) {
     if (!gameKeys.has(key) || event.altKey || event.ctrlKey || event.metaKey || state.won) return false;
     if (event.target === lanternRange) return key !== "arrowleft" && key !== "arrowright";
-    if (event.target instanceof Element && event.target.closest("#replay, #controls button")) return true;
+    if (event.target instanceof Element && event.target.closest("#replay, #controls button, .companion-choices button, #target")) return true;
     return !(event.target instanceof Element && event.target.closest(nativeControls));
   }
 

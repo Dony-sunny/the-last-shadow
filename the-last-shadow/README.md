@@ -9,6 +9,8 @@ A one-room browser puzzle about a girl and Nizhal, the shadow that moves before 
 3. The first page is Nizhal’s phone. Choose **Play** to catch three paper stars, **Comfort** to relight her lantern, or **Take a break** for two guided breaths. Buttons support mouse, touch, and keyboard. Nizhal remembers the last completed activity on this browser when local storage is available.
 4. Choose **Play The Last Shadow** to open the separate lantern puzzle, or open `puzzle.html` directly. **Replay** resets the room. **Back to Nizhal** returns to the pet.
 
+Inside the puzzle, Nizhal’s portrait sits above the room. Choose **Play** to catch three stars on the wall, **Comfort** to share a spark from the girl’s lantern, or **Take a break** to breathe with its glow. Use the mouse or press Enter on a focused star or spark. These activities preserve your position, the plank, and your swap count. Nizhal also reacts when the shadow connects, when she slips back, and when you reach the door.
+
 In PowerShell, you can open the same file from this workspace with `Invoke-Item .\the-last-shadow\index.html`.
 
 ## Controls

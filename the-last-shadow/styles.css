@@ -82,6 +82,31 @@ button, input { font: inherit; }
 :is(#replay, #lantern-range, #room):focus-visible { outline: 2px solid var(--amber); outline-offset: -2px; }
 
 .stage { position: relative; background: #111524; border-block: 1px solid #39364e; }
+.room-companion { display:flex; align-items:center; gap:12px; padding:9px 16px; background:linear-gradient(105deg,#332b40,#222337 70%); border-bottom:1px solid #494055; }
+.portrait { width:48px; height:48px; border-radius:50%; position:relative; flex:none; overflow:hidden; background:#f8f6f2; border:2px solid #c4afd1; }
+#pet-art { position:absolute; top:-22px; left:50%; transform:translateX(-50%); width:100px; height:100px; background-image:url("nizhal-emotions.png"); background-size:200% 200%; }
+[data-mood="surprised"] #pet-art { background-position:right bottom; }
+[data-mood="sad"] #pet-art { background-position:right top; }
+[data-mood="angry"] #pet-art { background-position:left bottom; }
+.companion-speech { flex:1; }
+.companion-speech b { font:600 1.12rem Georgia,serif; }
+#mood { font:500 .77rem "Segoe UI",sans-serif; color:#e6cfa8; margin-left:.4rem; }
+#response { margin:3px 0 0; font-size:.84rem; line-height:1.35; color:#e0d7e5; }
+.companion-choices { display:flex; flex-wrap:wrap; gap:6px; }
+.companion-choices button { border:1px solid #84728c; border-radius:20px; padding:7px 12px; background:#2e293e; color:#faf1e5; cursor:pointer; font-size:.84rem; }
+.companion-choices button strong { font-weight:inherit; }
+.companion-choices button[aria-pressed="true"],.companion-choices button:hover:enabled { background:#534258; }
+.companion-choices button:disabled { opacity:.55; }
+.companion-choices button:focus-visible,#target:focus-visible { outline:3px solid var(--amber); outline-offset:2px; }
+#target { position:absolute; left:var(--x); top:var(--y); transform:translate(-50%,-50%); width:44px; height:44px; padding:0; border:2px solid #815629; border-radius:50%; background:#ffe09d; color:#362b37; font-size:1.65rem; cursor:pointer; box-shadow:0 0 16px #ffcc7bcc; }
+.room-breath { position:absolute; left:var(--lantern-x); top:75%; width:15%; aspect-ratio:1; border-radius:50%; pointer-events:none; opacity:0; transform:translate(-50%,-50%) scale(.45); background:radial-gradient(#ffd990ba,#ffce7328 40%,transparent 70%); }
+.game-frame:has([data-breath]) .room-breath { opacity:1; transition:transform 3s ease-in-out; }
+.game-frame:has([data-breath="in"]) .room-breath { transform:translate(-50%,-50%) scale(1.8); }
+@media (prefers-reduced-motion:reduce) { .game-frame:has([data-breath]) .room-breath { transition:none; } }
+@media (max-width:700px) {
+  .room-companion { flex-wrap:wrap; gap:6px 10px; padding:9px 10px; }
+  .companion-choices { width:100%; }
+}
 #room { display: block; width: 100%; height: auto; touch-action: none; }
 
 .scene-footer { min-height: 57px; }
@@ -119,7 +144,7 @@ button, input { font: inherit; }
 kbd { min-width: 21px; min-height: 21px; padding: 1px 4px; text-align: center; background: #24263b; border: 1px solid #49455e; border-bottom-width: 2px; border-radius: 4px; font: 500 .75rem/16px "Segoe UI", sans-serif; color: #f2ecf6; }
 
 @media (min-width: 800px) and (max-height: 880px) {
-  .game-shell { width: min(1158px, calc(100% - 48px), calc((100svh - 280px) * 2.22)); min-width: min(700px, 100% - 48px); padding-block: 12px; }
+  .game-shell { width: min(1158px, calc(100% - 48px), calc((100svh - 355px) * 2.22)); min-width: min(700px, 100% - 48px); padding-block: 12px; }
   .masthead { margin-bottom: 10px; }
   .masthead h1 { font-size: 2.8rem; }
   .masthead p { margin-top: 5px; }

@@ -1,0 +1,28 @@
+.day-open { background:#312d32; border:1px solid #575057; color:#fff8e9; padding:10px 15px; border-radius:7px; cursor:pointer; font:600 .94rem system-ui,sans-serif; }
+.actions > .day-open { margin:0 0 20px; }
+.day-open span { margin-left:12px; }
+.day-book { box-sizing:border-box; color-scheme:light; color:#282322; background:#faf7f0; width:min(540px,94vw); padding:clamp(18px,4vw,32px); border:1px solid #8e8475; border-radius:18px; box-shadow:0 18px 80px #0e0a1277; }
+.day-book::backdrop { background:#16131bbe; }
+.day-book header { display:flex; align-items:center; justify-content:space-between; min-height:0; border-bottom:1px solid #c9c2b5; padding-bottom:10px; }
+.day-book button { font:600 .9rem system-ui,sans-serif; cursor:pointer; }
+.day-book header button { border:0; background:transparent; color:#403b39; padding:8px; }
+.day-book .day-time { font:italic 1rem Georgia,serif; }
+.day-book h2 { font:400 clamp(1.9rem,5vw,2.7rem)/1.08 Georgia,serif; margin:14px 0 8px; }
+.day-book p { font:1rem/1.5 system-ui,sans-serif; color:#453f38; margin:0 0 18px; }
+.day-portrait { width:clamp(100px,20vh,166px); aspect-ratio:1; margin:14px auto 0; position:relative; }
+.day-portrait,.emotion-sheet div::before { background-image:url("nizhal-emotions.png"); background-size:200% 200%; }
+[data-face="happy"] { --face:left top; } [data-face="sad"] { --face:right top; } [data-face="angry"] { --face:left bottom; } [data-face="surprised"] { --face:right bottom; }
+.day-portrait,.emotion-sheet div::before { background-position:var(--face); }
+.day-portrait[data-glow]::after { content:""; position:absolute; inset:52% 14% 16% 60%; border-radius:50%; background:radial-gradient(#fff2ae,transparent 72%); }
+.day-portrait[data-glow="out"]::after { opacity:.3; }
+.day-book .day-next { padding:10px 16px; color:#fffbf5; background:#383236; border:0; border-radius:6px; }
+.day-book .day-next:disabled { opacity:.75; cursor:default; }
+.emotion-sheet { display:grid; grid-template-columns:1fr 1fr; margin:10px 0; gap:6px; text-align:center; background:white; font-weight:600; color:#191919; }
+.emotion-sheet div::before { content:""; display:block; width:100%; aspect-ratio:1; }
+.household { margin-block:16px; font-size:.9rem; }
+.household summary { cursor:pointer; }
+.household form:not([hidden]) { display:flex; gap:8px; align-items:end; flex-wrap:wrap; }
+.household label { display:grid; gap:3px; }
+.household input,.household button { font:inherit; padding:6px 10px; border-radius:4px; border:1px solid #8e8590; }
+.household button { cursor:pointer; }
+.household p:empty { display:none; }

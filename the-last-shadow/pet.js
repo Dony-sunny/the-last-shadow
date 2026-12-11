@@ -44,6 +44,7 @@
     select(null);
     show("happy", message);
     try { localStorage.setItem(saveKey, completed); } catch { /* Session-only play. */ }
+    window.dispatchEvent(new CustomEvent("pet-care", {detail: completed}));
     if (restoreFocus) buttons.find(button => button.dataset.action === completed).focus();
   }
 
@@ -103,6 +104,12 @@
   });
 
   for (const button of buttons) button.addEventListener("click", () => begin(button.dataset.action));
+  window.addEventListener("household-pet", event => {
+    const {mood, lastAction, caption} = event.detail;
+    if (!activity && !buttons[0].disabled && caption) {
+      show(mood, memories[lastAction] || caption + ".");
+    }
+  });
   window.addEventListener("pagehide", () => {
     if (activity) {
       select(null);

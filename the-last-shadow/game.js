@@ -362,6 +362,7 @@
   }
 
   function canUseKeys(event, key) {
+    if (document.querySelector("dialog[open]")) return false;
     if (!gameKeys.has(key) || event.altKey || event.ctrlKey || event.metaKey || state.won) return false;
     if (event.target === lanternRange) return key !== "arrowleft" && key !== "arrowright";
     if (event.target instanceof Element && event.target.closest("#replay, #controls button, .companion-choices button, #target")) return true;

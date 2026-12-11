@@ -15,6 +15,8 @@ In PowerShell, you can open the same file from this workspace with `Invoke-Item 
 
 ## Controls
 
+**Play Nizhal’s day** opens the lab reminder, presentation and evening story in either scene. Close the story to return to the same puzzle. For two devices to share Nizhal’s mood and care history, follow the [private household service launch steps](../README.md#share-one-nizhal-on-two-devices). Opening the HTML files directly supports solo play.
+
 | Input | Action |
 | --- | --- |
 | Left / Right or A / D | Move the active character. |

@@ -1,0 +1,50 @@
+:root { color-scheme:light; font-family:"Segoe UI",system-ui,sans-serif; color:#242320; background:#f7f4ed; }
+* { box-sizing:border-box; }
+body { margin:0; min-height:100vh; background:radial-gradient(ellipse at 74% 40%,#fffef8 0,transparent 46%),#f7f4ed; }
+main { max-width:1184px; margin:auto; padding:0 clamp(18px,5vw,72px) 30px; }
+header { min-height:78px; border-bottom:1px solid #bfb9a9; display:flex; align-items:center; justify-content:space-between; gap:16px; }
+.brand { font:italic 1.12rem Georgia,serif; }
+.brand span { margin-right:8px; color:#80551e; }
+header a { color:inherit; font-size:.87rem; font-weight:600; text-underline-offset:4px; }
+header a span { margin-left:4px; }
+.spread { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,.96fr); grid-template-rows:auto auto; grid-template-areas:"intro pet" "actions pet"; gap:0 clamp(30px,5vw,78px); align-content:center; margin:clamp(28px,5vh,62px) 0; }
+.intro { grid-area:intro; align-self:end; }
+h1 { font:400 clamp(5.4rem,8vw,8.25rem)/.96 Georgia,serif; letter-spacing:-.09em; margin:0 0 10px; }
+h1 span { color:#ac7332; }
+.subtitle { font:italic clamp(1.35rem,2.4vw,2rem)/1.2 Georgia,serif; margin:0; }
+.opening { color:#555148; line-height:1.65; max-width:36ch; margin:18px 0 27px; font-size:1rem; }
+.actions { grid-area:actions; }
+h2 { margin:0 0 10px; font:600 .86rem "Segoe UI",sans-serif; }
+.choices { display:flex; flex-wrap:wrap; gap:8px; }
+button { color:inherit; cursor:pointer; font:inherit; }
+.choices button { display:flex; align-items:center; text-align:left; gap:9px; padding:12px 13px; border:1px solid #bcb5a8; border-radius:9px; background:#fcfaf4; }
+.choices button[aria-pressed="true"], .choices button:hover { background:#eae3d4; border-color:#81765f; }
+.sign { font-family:Georgia,serif; font-size:1.6rem; }
+.choices strong,.choices small { display:block; }
+.choices strong { font-size:.9rem; }.choices small { font-size:.73rem; color:#574e41; margin-top:2px; }
+details { margin-top:22px; max-width:48ch; font-size:.94rem; line-height:1.55; }
+summary { cursor:pointer; font-weight:600; display:list-item; width:fit-content; }
+details p { color:#514b40; }
+figure { grid-area:pet; margin:0; padding:clamp(12px,2vw,24px); background:#eee9dc; border:1px solid #cfc6b3; border-radius:20px; display:flex; align-items:center; justify-content:center; flex-direction:column; align-self:start; }
+.phone { width:min(100%,360px); aspect-ratio:1; position:relative; isolation:isolate; background:#eee9dc; }
+.pet-art { position:absolute; inset:0; background-image:url("nizhal-emotions.png"); background-size:200% 200%; mix-blend-mode:multiply; }
+[data-mood="happy"] .pet-art { background-position:left top; }
+[data-mood="sad"] .pet-art { background-position:right top; }
+[data-mood="angry"] .pet-art { background-position:left bottom; }
+[data-mood="surprised"] .pet-art { background-position:right bottom; }
+figcaption { text-align:center; width:100%; margin-top:12px; border-top:1px solid #c9c1b0; padding:13px 5px 0; }
+#mood { font:italic 1.45rem Georgia,serif; } #response { max-width:39ch; margin:5px auto 0; min-height:3em; line-height:1.45; font-size:.91rem; }
+#target { position:absolute; left:var(--x,71%); top:var(--y,67%); transform:translate(-50%,-50%); min-width:44px; min-height:44px; border:2px solid #55412a; border-radius:50%; font-size:25px; font-weight:bold; background:#ffdf91; box-shadow:0 0 0 5px #fff6d78a; line-height:1; }
+.breath-light { pointer-events:none; position:absolute; left:74%; top:69%; width:16%; aspect-ratio:1; border-radius:50%; background:radial-gradient(#ffd67ed9,transparent 68%); transform:translate(-50%,-50%) scale(.65); opacity:0; }
+[data-breath] .breath-light { opacity:1; transition:transform 3s ease-in-out; }
+[data-breath="in"] .breath-light { transform:translate(-50%,-50%) scale(2.7); }
+[data-breath="out"] .breath-light { transform:translate(-50%,-50%) scale(.65); }
+button:focus-visible, a:focus-visible, summary:focus-visible { outline:3px solid #78550d; outline-offset:3px; }
+@media(max-width:740px) {
+  header { min-height:58px; }.brand { font-size:.93rem; } header a { font-size:.78rem; }
+  .spread { grid-template-columns:1fr; grid-template-areas:"intro" "pet" "actions"; gap:15px; margin-top:20px; }
+  h1 { font-size:3.8rem; margin-bottom:4px; }.opening { max-width:54ch; margin:9px 0 0; line-height:1.4; font-size:.9rem; }
+  figure { padding:10px; border-radius:14px; }.phone { width:min(100%,230px); }figcaption { padding-top:7px; margin-top:5px; }#response { min-height:2.9em; }
+  .choices button { padding:8px; flex:1; }.choices small { display:none; }.sign { font-size:1.15rem; }
+}
+@media(prefers-reduced-motion:reduce) { [data-breath] .breath-light { transition:none; } }

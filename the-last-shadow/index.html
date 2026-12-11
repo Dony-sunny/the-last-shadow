@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f4ed">
+  <meta name="description" content="Meet Nizhal, a little phone pet with a lantern. Catch paper stars, comfort her, or share a quiet break.">
+  <title>Nizhal · The shadow on my screen</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23262221'/%3E%3Cpath d='M16 4l3.5 8.5L28 16l-8.5 3.5L16 28l-3.5-8.5L4 16l8.5-3.5z' fill='%23fff4d0'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="pet.css">
+  <script defer src="pet.js"></script>
+</head>
+<body>
+  <main>
+    <header><span class="brand"><span aria-hidden="true">✦</span> Pocket companion</span><a href="puzzle.html">Play The Last Shadow <span aria-hidden="true">↗</span></a></header>
+    <section class="spread" aria-labelledby="name">
+      <div class="intro"><h1 id="name">Nizhal<span>.</span></h1>
+        <p class="subtitle">The shadow on my screen</p>
+        <p class="opening">The night the power went out, I lit a lantern. My shadow waved first. Now she lives on my phone.</p>
+      </div>
+      <div class="actions">
+        <h2>Spend a moment together</h2>
+        <div class="choices">
+          <button type="button" data-action="play"><span class="sign" aria-hidden="true">✧</span><span><strong>Play</strong><small>Catch paper stars</small></span></button>
+          <button type="button" data-action="comfort"><span class="sign" aria-hidden="true">♡</span><span><strong>Comfort</strong><small>Light her lantern</small></span></button>
+          <button type="button" data-action="break"><span class="sign" aria-hidden="true">☾</span><span><strong>Take a break</strong><small>Breathe together</small></span></button>
+        </div>
+        <details><summary>Read Nizhal’s story</summary>
+          <p>Both my hands were still wrapped around the lantern handle. When my phone lit up on the table, the shadow slipped inside and sat on the last digit of the clock. I called her Nizhal. She waved again, this time with both hands.</p>
+          <p>In the morning I found her asleep across my lab reminder. When I swiped it away, she caught one corner and hung on. “Oh, the notebook!” I went back for it. By the time I got to the bus stop, she had folded the reminder into a paper hat.</p>
+          <p>Outside the classroom I opened my presentation notes for the sixth time. Nizhal took off her hat. She lifted her lantern, slowly, then lowered it. I took one breath with her, then another. When my name was called, I tapped the glass. She covered the light with her coat. I put the phone away and began.</p>
+          <p>That evening I checked off “presentation.” Nizhal tried to bow, caught her boot on the tick mark, and landed on her bottom. I laughed so loudly my sister asked what she’d missed. I tipped the screen toward her. Nizhal straightened her paper hat. This time, I waved first.</p>
+        </details>
+      </div>
+      <figure>
+        <div class="phone" id="phone" data-mood="surprised">
+          <div class="pet-art" id="pet-art" role="img" aria-label="Nizhal looks surprised and holds a little lantern"></div>
+          <div class="breath-light" aria-hidden="true"></div>
+          <button type="button" id="target" hidden></button>
+        </div>
+        <figcaption aria-live="polite" aria-atomic="true"><span id="mood">Surprised</span><p id="response">A face at the glass! Nizhal raises her lantern to get a better look at you.</p></figcaption>
+      </figure>
+    </section>
+    <noscript>Enable JavaScript to play with Nizhal.</noscript>
+  </main>
+</body>
+</html>
